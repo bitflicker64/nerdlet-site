@@ -1,0 +1,92 @@
+@font-face { font-family: Poppins; font-weight: 500; font-display: swap; src: url(/fonts/poppins-500.woff2) format("woff2") }
+@font-face { font-family: Poppins; font-weight: 800; font-display: swap; src: url(/fonts/poppins-800.woff2) format("woff2") }
+
+:root {
+  --ink: #14213D; --deep: #0D1730; --cream: #FFF3E0; --sand: #F6DDB8; --line: #E5CFA9; --coral: #FF6B4A; --coral-lip: #C9452A;
+  --blue: #2B4A8B; --sub: #45506B; --mist: #B9C3DD;
+  --edge: clamp(1.25rem, 5vw, 4rem);
+}
+* { box-sizing: border-box; margin: 0 }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth }
+body { background: var(--cream); color: var(--ink); font: 500 1.0625rem/1.6 Poppins, system-ui, sans-serif; overflow-x: hidden }
+h1, h2, h3 { font-weight: 800; letter-spacing: -.025em; text-wrap: balance }
+p, li { text-wrap: pretty }
+a { color: var(--blue); text-underline-offset: .2em; text-decoration-thickness: 2px }
+a:hover { color: var(--coral-lip) }
+:focus-visible { outline: 3px solid var(--coral); outline-offset: 4px; border-radius: 6px }
+::selection { background: var(--coral); color: var(--ink) }
+img, svg { display: block; max-width: 100% }
+.wrap { max-width: 72rem; margin-inline: auto; padding-inline: var(--edge) }
+
+/* top: the mascot stands on the edge between the two colours */
+.top { background: var(--ink); color: var(--cream) }
+.top .wrap { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: clamp(1.5rem, 5vw, 5rem); align-items: end; min-height: min(44rem, 92svh) }
+.say { align-self: center; padding-block: 3.5rem }
+.brand { font-weight: 800; font-size: 1.35rem; letter-spacing: -.03em; margin-bottom: clamp(1.5rem, 5vw, 3.5rem) }
+.brand i { display: block; width: 3.4rem; height: .3rem; border-radius: 1rem; background: var(--coral); transform: rotate(-3deg); margin-top: .1rem }
+h1 { font-size: clamp(2.5rem, 6.4vw, 4.6rem); line-height: 1.04; max-width: 11ch }
+.lead { font-size: clamp(1.08rem, 1.7vw, 1.28rem); line-height: 1.55; color: var(--mist); max-width: 33ch; margin: 1.3rem 0 2.2rem }
+.get { display: inline-flex; align-items: center; gap: .7rem; min-height: 3.75rem; padding: 0 1.7rem; border-radius: 1.15rem; background: var(--coral); color: var(--ink); font-weight: 800; font-size: 1.12rem; text-decoration: none; box-shadow: 0 .34rem 0 var(--coral-lip); transition: transform .09s ease-out, box-shadow .09s ease-out }
+.get:hover { color: var(--ink); background: #FF7D5F }
+.get:active { transform: translateY(.34rem); box-shadow: 0 0 0 var(--coral-lip) }
+.facts { color: var(--mist); font-size: .95rem; margin-top: 1.4rem }
+.pal { width: min(100%, 25rem); justify-self: center }
+.pal .eye { transition: transform .16s ease-out }
+
+/* what you do in it */
+.labs { padding-block: clamp(4rem, 9vw, 7rem) }
+h2 { font-size: clamp(1.9rem, 4.2vw, 3rem); line-height: 1.12; max-width: 17ch }
+.row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1.25rem, 3.5vw, 3rem); margin-top: clamp(2.2rem, 5vw, 3.5rem); align-items: start }
+.row figure:nth-child(2) { margin-top: clamp(0rem, 6vw, 5rem) }
+.row figure:nth-child(3) { margin-top: clamp(0rem, 2.5vw, 2rem) }
+figure img { width: 100%; height: auto; border-radius: 1.6rem; border: 2px solid var(--line) }
+.dark img { border-color: var(--ink) }
+h3 { font-size: 1.28rem; line-height: 1.25; margin: 1.25rem 0 .35rem }
+figcaption p { color: var(--sub); max-width: 32ch }
+
+/* courses */
+.courses { background: var(--sand) }
+.courses .wrap { padding-block: clamp(3.5rem, 8vw, 6rem) }
+.courses dl { margin-top: clamp(1.5rem, 4vw, 2.6rem) }
+.courses div.c { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: .3rem 2.5rem; padding-block: 1.35rem; border-top: 2px solid var(--ink) }
+.courses dt { font-weight: 800; font-size: 1.28rem; line-height: 1.3; letter-spacing: -.02em }
+.courses dt span { display: block; font-weight: 500; font-size: .98rem; letter-spacing: 0; color: var(--sub) }
+.courses dd { max-width: 60ch }
+
+/* install */
+.how { padding-block: clamp(4rem, 9vw, 7rem) }
+.how .wrap { display: grid; grid-template-columns: minmax(0, 1.4fr) auto; gap: 2rem clamp(2rem, 7vw, 6rem); align-items: start }
+.how ol { list-style: none; padding: 0; counter-reset: n; margin: 1.8rem 0 1.6rem; max-width: 36rem }
+.how li { counter-increment: n; position: relative; padding: 0 0 1.35rem 3.5rem }
+.how li::before { content: counter(n); position: absolute; left: 0; top: -.1rem; width: 2.3rem; height: 2.3rem; border-radius: .75rem; display: grid; place-items: center; background: var(--ink); color: var(--cream); font-weight: 800 }
+.how .note { color: var(--sub); max-width: 36rem }
+.qr { display: none; width: 12.5rem; text-align: center; color: var(--sub); font-size: .95rem; line-height: 1.45 }
+.qr svg { width: 100%; height: auto; padding: .9rem; border: 2px solid var(--line); border-radius: 1.4rem; background: #fff; margin-bottom: .7rem }
+@media (min-width: 56rem) and (hover: hover) { .qr { display: block } }
+
+footer { background: var(--ink); color: var(--mist) }
+footer .wrap { display: flex; flex-wrap: wrap; gap: .6rem 2rem; justify-content: space-between; padding-block: 2rem }
+footer a { color: var(--cream) }
+footer nav { display: flex; gap: 1.6rem }
+
+/* plain text pages */
+.text { max-width: 42rem; margin-inline: auto; padding: clamp(2rem, 6vw, 4rem) var(--edge) 5rem }
+.text .brand i { margin-bottom: 0 }
+.text h1 { font-size: clamp(2.2rem, 6vw, 3.2rem); max-width: none; margin-bottom: .8rem }
+.text h2 { font-size: 1.35rem; max-width: none; margin: 2.4rem 0 .5rem }
+.text p, .text ul { margin-bottom: 1rem }
+.text ul { padding-left: 1.2rem }
+.text li { margin: .4rem 0 }
+.brand a { color: inherit; text-decoration: none }
+
+@media (max-width: 47.99rem) {
+  .top .wrap { grid-template-columns: 1fr; gap: 0; min-height: 0 }
+  .say { padding-block: 1.75rem 2.25rem }
+  .pal { width: min(62vw, 15rem); justify-self: end }
+  .row { grid-template-columns: 1fr; gap: 3rem }
+  .row figure:nth-child(n) { margin-top: 0 }
+  figure img { max-width: 20rem }
+  .courses div.c { grid-template-columns: 1fr }
+  .get { width: 100%; justify-content: center }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto } .get, .pal .eye { transition: none } }
